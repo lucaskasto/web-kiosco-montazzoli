@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>Portal de Familias - Colonia Montazzoli</title>
+    <style>
+        :root { --primary: #3b82f6; --bg: #f1f5f9; --card-bg: #ffffff; --text: #1e293b; --danger: #ef4444; --success: #22c55e; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 20px; }
+        .container { max-width: 500px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 25px; }
+        h1 { font-size: 1.6rem; margin: 0; color: #0f172a; }
+        .subtitle { color: #64748b; font-size: 0.95rem; margin-top: 5px; }
+        .nav-back { display: block; text-align: center; margin-bottom: 15px; color: var(--primary); text-decoration: none; font-size: 0.9rem; font-weight: bold; }
+        .search-box { width: 100%; padding: 15px; font-size: 1.1rem; border: 2px solid #cbd5e1; border-radius: 10px; box-sizing: border-box; margin-bottom: 25px; outline: none; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .search-box:focus { border-color: var(--primary); }
+        .client-card { background: var(--card-bg); border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); display: none; border-top: 5px solid var(--danger); }
+        .client-name { font-size: 1.3rem; font-weight: 800; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 15px; text-transform: uppercase; }
+        .client-total { font-size: 1.4rem; font-weight: bold; color: var(--danger); text-align: right; margin-bottom: 15px; }
+        .ticket { background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 10px; font-size: 0.95rem; border-left: 4px solid var(--primary); }
+        .ticket-date { font-weight: bold; color: #64748b; font-size: 0.85rem; margin-bottom: 4px; }
+        .btn-pago { display: block; width: 100%; text-align: center; background: var(--primary); color: white; padding: 14px; border-radius: 8px; border: none; font-weight: bold; font-size: 1.1rem; margin-top: 20px; cursor: pointer; box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3); }
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(3px); }
+        .modal-content { background: white; padding: 25px; border-radius: 16px; width: 90%; max-width: 380px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); animation: slideUp 0.3s ease-out; }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .alias-box { background: #e0f2fe; padding: 15px; border-radius: 10px; text-align: center; margin-bottom: 20px; border: 1px dashed #0284c7; }
+        select, input[type='text'] { width: 100%; padding: 12px; margin-top: 8px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; box-sizing: border-box; }
+        .btn-enviar { background: var(--success); color: white; width: 100%; padding: 14px; border: none; border-radius: 8px; font-weight: bold; font-size: 1.1rem; cursor: pointer; margin-bottom: 10px; }
+        .btn-cancelar { background: transparent; color: #64748b; width: 100%; padding: 12px; border: none; cursor: pointer; font-weight: bold; font-size: 1rem; }
+        .spinner { border: 4px solid rgba(0, 0, 0, 0.1); width: 40px; height: 40px; border-radius: 50%; border-left-color: var(--primary); animation: spin 1s linear infinite; margin: 0 auto 20px auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div class='container'>
+        <a href='index.html' class='nav-back'>⬅ Volver a Precios</a>
+        <header>
+            <h1>👦 Portal de Familias 👧</h1>
+            <div class='subtitle'>Buscá el nombre o apellido del alumno para ver el detalle y abonar.</div>
+        </header>
+        <input type='text' id='searchInput' class='search-box' placeholder='🔍 Escribe aquí el nombre...' onkeyup='filterClients()'>
+        <div id='clientList'>
+            <div class='client-card' data-name='julia fulawka'>
+                <div class='client-name'>Julia Fulawka</div>
+                <div class='client-total'>Deuda Total: $5000.00</div>
+                <div style='font-size: 0.9rem; font-weight: bold; margin-bottom: 10px; color:#475569;'>Detalle de consumos:</div>
+                <div class='ticket'>
+                    <div class='ticket-date'>📅 2026-12-09 - $5000.00</div>
+                    <div>1x Coca-Cola Retornable, 1x Helado Bombon</div>
+                </div>
+                <button onclick='abrirPago("Julia Fulawka", "5000.00")' class='btn-pago'>💳 Informar Pago</button>
+            </div>
+        </div>
+        <div class='footer' style='text-align:center; color:#94a3b8; font-size:0.85rem; margin-top:40px;'>KioscoManager - Colonia Montazzoli</div>
+    </div>
+    <div id='modalPago' class='modal'>
+       <div class='modal-content'>
+           <h2 style='margin-top:0; color:#0f172a; text-align:center;'>💸 Informar Pago</h2>
+           <p style='font-size:1.1rem; text-align:center;'>Alumno: <strong id='pagoNombre'></strong></p>
+           <p style='font-size:1.2rem; text-align:center; margin-bottom:20px;'>Total a cancelar: <strong style='color:var(--danger);'>$<span id='pagoMonto'></span></strong></p>
+           <div class='alias-box'>
+               <p style='margin:0; font-size:0.95rem; color:#0284c7;'>Alias Mercado Pago:</p>
+               <h2 style='margin:5px 0; color:#0369a1; letter-spacing: 1px;'>kioscolucasm</h2>
+           </div>
+           <label style='font-weight:bold; font-size:0.95rem; color:#334155;'>¿Qué método vas a usar para pagar?</label>
+           <select id='metodoPago' onchange='cambiarMetodo()'>
+               <option value='Transferencia'>Transferencia (Mercado Pago / Banco)</option>
+               <option value='Efectivo (con alumno)'>Efectivo (lo lleva el alumno)</option>
+               <option value='Efectivo (con profe)'>Efectivo (se lo doy a un profe)</option>
+               <option value='Efectivo (en persona)'>Efectivo (lo entrego en persona)</option>
+           </select>
+           <div id='cajaCuentaOrigen'>
+               <label style='font-weight:bold; font-size:0.95rem; color:#334155;'>Titular de la cuenta que transfiere:</label>
+               <input type='text' id='pagoCuenta' placeholder='Nombre y Apellido (Ej: Juan Perez)'>
+           </div>
+           <button onclick='simularEnvioTelegram()' class='btn-enviar'>Avisar al Kiosco</button>
+           <button onclick='cerrarPago()' class='btn-cancelar'>Cancelar</button>
+       </div>
+    </div>
+    <div id='pantallaEspera' class='modal' style='background:rgba(255,255,255,0.95);'>
+        <div style='text-align:center; padding:30px; max-width: 320px;'>
+            <div class='spinner'></div>
+            <h2 style='color:#3b82f6; margin-top:0;'>Aviso Enviado</h2>
+            <p style='font-size:1.2rem; color:#334155;'>Por favor, <strong>no cierre esta pantalla</strong>.</p>
+            <p style='font-size:1rem; color:#64748b; margin-top:20px; line-height:1.5;'>Aguarde a que el kiosco verifique la recepción del pago y le confirme de manera verbal.<br><br><em>Si el pago fue en efectivo en persona, ya puede cerrar.</em></p>
+        </div>
+    </div>
+    <script>
+        function filterClients() {
+            let input = document.getElementById('searchInput').value.toLowerCase().trim();
+            let cards = document.getElementsByClassName('client-card');
+            for (let i = 0; i < cards.length; i++) {
+                let name = cards[i].getAttribute('data-name');
+                if (input.length >= 3 && name.includes(input)) {
+                    cards[i].style.display = 'block';
+                } else {
+                    cards[i].style.display = 'none';
+                }
+            }
+        }
+        function abrirPago(nombre, total) {
+            document.getElementById('modalPago').style.display = 'flex';
+            document.getElementById('pagoNombre').innerText = nombre;
+            document.getElementById('pagoMonto').innerText = total;
+            document.getElementById('metodoPago').value = 'Transferencia';
+            document.getElementById('pagoCuenta').value = '';
+            document.getElementById('cajaCuentaOrigen').style.display = 'block';
+        }
+        function cerrarPago() {
+            document.getElementById('modalPago').style.display = 'none';
+        }
+        function cambiarMetodo() {
+            let met = document.getElementById('metodoPago').value;
+            if(met === 'Transferencia') {
+                document.getElementById('cajaCuentaOrigen').style.display = 'block';
+            } else {
+                document.getElementById('cajaCuentaOrigen').style.display = 'none';
+            }
+        }
+        function simularEnvioTelegram() {
+            let metodo = document.getElementById('metodoPago').value;
+            let cuenta = document.getElementById('pagoCuenta').value;
+            if (metodo === 'Transferencia' && cuenta.trim() === '') { 
+                alert('Por favor, ingrese el Nombre y Apellido del titular de la cuenta desde la cual transfirió.');
+                return; 
+            }
+           let token = 'AAFxpcgAZ8RoNIfPcfOeILUYg3btmSVBjnI';
+           let chatId = '9268766049';
+            let nombre = document.getElementById('pagoNombre').innerText;
+            let monto = document.getElementById('pagoMonto').innerText;
+            let texto = '💸 *AVISO DE PAGO KIOSCO*\n👦 Alumno: ' + nombre + '\n💰 Monto: $' + monto + '\n💳 Método: ' + metodo;
+            if(metodo === 'Transferencia') { texto += '\n🏦 Cuenta: ' + cuenta; }
+            let url = 'https://api.telegram.org/bot' + token + '/sendMessage';
+            fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: chatId, text: texto, parse_mode: 'Markdown' }) })
+            .then(res => {
+                document.getElementById('modalPago').style.display = 'none';
+                document.getElementById('pantallaEspera').style.display = 'flex';
+            }).catch(err => alert('Error al enviar el aviso. Verifique su conexión e intente de nuevo.'));
+        }
+    </script>
+</body>
+</html>
