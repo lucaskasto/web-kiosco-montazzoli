@@ -40,6 +40,16 @@
         </header>
         <input type='text' id='searchInput' class='search-box' placeholder='🔍 Escribe aquí el nombre...' onkeyup='filterClients()'>
         <div id='clientList'>
+            <div class='client-card' data-name='martin massa'>
+                <div class='client-name'>Martin Massa</div>
+                <div class='client-total'>Deuda Total: $10000.00</div>
+                <div style='font-size: 0.9rem; font-weight: bold; margin-bottom: 10px; color:#475569;'>Detalle de consumos:</div>
+                <div class='ticket'>
+                    <div class='ticket-date'>📅 2026-12-09 - $10000.00</div>
+                    <div>1x Coca-Cola Retornable, 1x Cerveza Heineken Lata 710cc</div>
+                </div>
+                <button onclick='abrirPago("Martin Massa", "10000.00")' class='btn-pago'>💳 Informar Pago</button>
+            </div>
         </div>
         <div class='footer' style='text-align:center; color:#94a3b8; font-size:0.85rem; margin-top:40px;'>KioscoManager - Colonia Montazzoli</div>
     </div>
