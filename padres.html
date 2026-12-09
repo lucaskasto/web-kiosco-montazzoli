@@ -3,6 +3,9 @@
 <head>
     <meta charset='UTF-8'>
     <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <meta http-equiv='Cache-Control' content='no-cache, no-store, must-revalidate'>
+    <meta http-equiv='Pragma' content='no-cache'>
+    <meta http-equiv='Expires' content='0'>
     <title>Portal de Familias - Colonia Montazzoli</title>
     <style>
         :root { --primary: #3b82f6; --bg: #f1f5f9; --card-bg: #ffffff; --text: #1e293b; --danger: #ef4444; --success: #22c55e; }
@@ -13,8 +16,8 @@
         .subtitle { color: #64748b; font-size: 0.95rem; margin-top: 5px; }
         .update-tag { color: #94a3b8; font-size: 0.8rem; margin-top: 6px; }
         .nav-back { display: block; text-align: center; margin-bottom: 15px; color: var(--primary); text-decoration: none; font-size: 0.9rem; font-weight: bold; }
-        .search-box { width: 100%; padding: 15px; font-size: 1.1rem; border: 2px solid #cbd5e1; border-radius: 10px; box-sizing: border-box; margin-bottom: 25px; outline: none; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-        .search-box:focus { border-color: var(--primary); }
+        .select-box { width: 100%; padding: 15px; font-size: 1.05rem; border: 2px solid #cbd5e1; border-radius: 10px; box-sizing: border-box; margin-bottom: 25px; outline: none; background-color: #ffffff; color: #0f172a; font-weight: 600; box-shadow: 0 2px 4px rgba(0,0,0,0.05); cursor: pointer; }
+        .select-box:focus { border-color: var(--primary); }
         .client-card { background: var(--card-bg); border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); display: none; border-top: 5px solid var(--danger); }
         .client-name { font-size: 1.3rem; font-weight: 800; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 15px; text-transform: uppercase; }
         .client-total { font-size: 1.4rem; font-weight: bold; color: var(--danger); text-align: right; margin-bottom: 15px; }
@@ -25,7 +28,7 @@
         .modal-content { background: white; padding: 25px; border-radius: 16px; width: 90%; max-width: 380px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); animation: slideUp 0.3s ease-out; }
         @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
         .alias-box { background: #e0f2fe; padding: 15px; border-radius: 10px; text-align: center; margin-bottom: 20px; border: 1px dashed #0284c7; }
-        select, input[type='text'] { width: 100%; padding: 12px; margin-top: 8px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; box-sizing: border-box; }
+        .modal-content select, .modal-content input[type='text'] { width: 100%; padding: 12px; margin-top: 8px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; box-sizing: border-box; }
         .btn-enviar { background: var(--success); color: white; width: 100%; padding: 14px; border: none; border-radius: 8px; font-weight: bold; font-size: 1.1rem; cursor: pointer; margin-bottom: 10px; }
         .btn-cancelar { background: transparent; color: #64748b; width: 100%; padding: 12px; border: none; cursor: pointer; font-weight: bold; font-size: 1rem; }
         .spinner { border: 4px solid rgba(0, 0, 0, 0.1); width: 40px; height: 40px; border-radius: 50%; border-left-color: var(--primary); animation: spin 1s linear infinite; margin: 0 auto 20px auto; }
@@ -37,12 +40,15 @@
         <a href='index.html' class='nav-back'>⬅ Volver a Precios</a>
         <header>
             <h1>👦 Portal de Familias 👧</h1>
-            <div class='subtitle'>Buscá el nombre o apellido del alumno para ver el detalle y abonar.</div>
-            <div class='update-tag'>Actualizado: 09/12/2026 11:44:22</div>
+            <div class='subtitle'>Seleccioná el alumno en la lista para ver el detalle y abonar.</div>
+            <div class='update-tag'>Actualizado: 09/12/2026 11:49:02</div>
         </header>
-        <input type='text' id='searchInput' class='search-box' placeholder='🔍 Escribe aquí el nombre...' onkeyup='filterClients()'>
+        <select id='clientSelect' class='select-box' onchange='selectClient()'>
+            <option value=''>-- Seleccioná el alumno --</option>
+            <option value='0'>Martin Massa</option>
+        </select>
         <div id='clientList'>
-            <div class='client-card' data-name='martin massa'>
+            <div class='client-card' id='card-0'>
                 <div class='client-name'>Martin Massa</div>
                 <div class='client-total'>Deuda Total: $10000.00</div>
                 <div style='font-size: 0.9rem; font-weight: bold; margin-bottom: 10px; color:#475569;'>Detalle de consumos:</div>
@@ -88,19 +94,15 @@
         </div>
     </div>
     <script>
-        function normalizar(str) {
-            return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
-        }
-        function filterClients() {
-            let input = normalizar(document.getElementById('searchInput').value);
+        function selectClient() {
+            let val = document.getElementById('clientSelect').value;
             let cards = document.getElementsByClassName('client-card');
             for (let i = 0; i < cards.length; i++) {
-                let name = normalizar(cards[i].getAttribute('data-name'));
-                if (input.length >= 3 && name.includes(input)) {
-                    cards[i].style.display = 'block';
-                } else {
-                    cards[i].style.display = 'none';
-                }
+                cards[i].style.display = 'none';
+            }
+            if (val !== '') {
+                let target = document.getElementById('card-' + val);
+                if (target) { target.style.display = 'block'; }
             }
         }
         function abrirPago(btn) {
