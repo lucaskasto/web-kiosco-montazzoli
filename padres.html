@@ -11,6 +11,7 @@
         header { text-align: center; margin-bottom: 25px; }
         h1 { font-size: 1.6rem; margin: 0; color: #0f172a; }
         .subtitle { color: #64748b; font-size: 0.95rem; margin-top: 5px; }
+        .update-tag { color: #94a3b8; font-size: 0.8rem; margin-top: 6px; }
         .nav-back { display: block; text-align: center; margin-bottom: 15px; color: var(--primary); text-decoration: none; font-size: 0.9rem; font-weight: bold; }
         .search-box { width: 100%; padding: 15px; font-size: 1.1rem; border: 2px solid #cbd5e1; border-radius: 10px; box-sizing: border-box; margin-bottom: 25px; outline: none; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
         .search-box:focus { border-color: var(--primary); }
@@ -37,6 +38,7 @@
         <header>
             <h1>👦 Portal de Familias 👧</h1>
             <div class='subtitle'>Buscá el nombre o apellido del alumno para ver el detalle y abonar.</div>
+            <div class='update-tag'>Actualizado: 09/12/2026 11:44:22</div>
         </header>
         <input type='text' id='searchInput' class='search-box' placeholder='🔍 Escribe aquí el nombre...' onkeyup='filterClients()'>
         <div id='clientList'>
@@ -48,7 +50,7 @@
                     <div class='ticket-date'>📅 2026-12-09 - $10000.00</div>
                     <div>1x Coca-Cola Retornable, 1x Cerveza Heineken Lata 710cc</div>
                 </div>
-                <button onclick='abrirPago("Martin Massa", "10000.00")' class='btn-pago'>💳 Informar Pago</button>
+                <button data-nombre='Martin Massa' data-monto='10000.00' onclick='abrirPago(this)' class='btn-pago'>💳 Informar Pago</button>
             </div>
         </div>
         <div class='footer' style='text-align:center; color:#94a3b8; font-size:0.85rem; margin-top:40px;'>KioscoManager - Colonia Montazzoli</div>
@@ -86,11 +88,14 @@
         </div>
     </div>
     <script>
+        function normalizar(str) {
+            return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+        }
         function filterClients() {
-            let input = document.getElementById('searchInput').value.toLowerCase().trim();
+            let input = normalizar(document.getElementById('searchInput').value);
             let cards = document.getElementsByClassName('client-card');
             for (let i = 0; i < cards.length; i++) {
-                let name = cards[i].getAttribute('data-name');
+                let name = normalizar(cards[i].getAttribute('data-name'));
                 if (input.length >= 3 && name.includes(input)) {
                     cards[i].style.display = 'block';
                 } else {
@@ -98,7 +103,9 @@
                 }
             }
         }
-        function abrirPago(nombre, total) {
+        function abrirPago(btn) {
+            let nombre = btn.getAttribute('data-nombre');
+            let total = btn.getAttribute('data-monto');
             document.getElementById('modalPago').style.display = 'flex';
             document.getElementById('pagoNombre').innerText = nombre;
             document.getElementById('pagoMonto').innerText = total;
