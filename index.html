@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>Lista de Precios</title>
+    <style>
+        :root { --primary: #3b82f6; --bg: #f1f5f9; --card-bg: #ffffff; --text: #1e293b; --danger: #ef4444; --success: #22c55e; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 20px; }
+        .container { max-width: 500px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 30px; }
+        h1 { font-size: 1.8rem; margin: 0; color: #0f172a; letter-spacing: -0.5px; }
+        .subtitle { color: #64748b; font-size: 0.9rem; margin-top: 5px; }
+        .nav-padres { display: block; text-align: center; margin-top: 15px; padding: 10px; background: #e0e7ff; color: #4338ca; text-decoration: none; border-radius: 8px; font-weight: bold; }
+        .category-card { background: var(--card-bg); border-radius: 12px; padding: 15px 20px; margin-bottom: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        .category-title { color: var(--primary); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+        .item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+        .item:last-child { border-bottom: none; }
+        .name { font-weight: 600; font-size: 1rem; }
+        .price { font-weight: 700; color: var(--success); font-size: 1.1rem; }
+        .no-stock { background-color: #fee2e2; color: var(--danger); font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; font-weight: 700; text-transform: uppercase; }
+        .item.out .name { color: #94a3b8; text-decoration: line-through; }
+        .footer { text-align: center; margin-top: 40px; font-size: 0.8rem; color: #94a3b8; }
+    </style>
+</head>
+<body>
+    <div class='container'>
+        <header>
+            <h1>Kiosco Colonia</h1>
+            <div class='subtitle'>Actualizado: 09/12/2026 11:35</div>
+            <a href='padres.html' class='nav-padres'>👨‍👩‍👧‍👦 Portal para Familias (Avisar Pago)</a>
+        </header>
+        <div class='category-card'>
+            <div class='category-title'>Bebidas</div>
+            <div class='item out'>
+                <span class='name'>Agua 2L</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Agua Botella 600cc</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Baggio Jugo Grande</span>
+                <span class='price'>$2,000</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Café Frio</span>
+                <span class='price'>$4,500</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Cerveza Amstel Lata 473cc</span>
+                <span class='price'>$2,500</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Cerveza Heineken 473cc</span>
+                <span class='price'>$3,500</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Cerveza Heineken Lata 710cc</span>
+                <span class='price'>$6,000</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Cerveza Lata Brahma</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Cerveza Schneider Lata 473cc</span>
+                <span class='price'>$2,000</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Cerveza Schneider Lata 710cc</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Chocolatada</span>
+                <span class='price'>$1,200</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Coca-Cola Retornable</span>
+                <span class='price'>$4,000</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Fernet Botella de 1L</span>
+                <span class='price'>$20,000</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Jugo Citric 500ml</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Jugo chico TODOS 200ml</span>
+                <span class='price'>$1,000</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Lata Gaseosa</span>
+                <span class='price'>$1,600</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Licuado</span>
+                <span class='price'>$4,000</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Trago Campari 500cc</span>
+                <span class='price'>$5,000</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Trago Fernet</span>
+                <span class='price'>$6,000</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Trago Fernet 1 L</span>
+                <span class='price'>$12,000</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Vaso de Coca-Cola</span>
+                <span class='price'>$2,000</span>
+            </div>
+        </div>
+        <div class='category-card'>
+            <div class='category-title'>Combos</div>
+            <div class='item out'>
+                <span class='name'>Frappe + Brownie</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Frappe + Cookie</span>
+                <span class='price'>$7,500</span>
+            </div>
+        </div>
+        <div class='category-card'>
+            <div class='category-title'>Comida</div>
+            <div class='item'>
+                <span class='name'>COOKIES</span>
+                <span class='price'>$4,000</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>CUADRADOS PASTELERIA</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Pancho</span>
+                <span class='price'>$2,500</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Pebete</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+        </div>
+        <div class='category-card'>
+            <div class='category-title'>Helados</div>
+            <div class='item'>
+                <span class='name'>Cono TUO Blanco</span>
+                <span class='price'>$1,800</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Helado Bombon</span>
+                <span class='price'>$1,000</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Helado Cono</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Helado Crema</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Helado de agua       </span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+        </div>
+        <div class='category-card'>
+            <div class='category-title'>Kiosco</div>
+            <div class='item out'>
+                <span class='name'>Alfajor Guaymallen Blanco</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Alfajor Guaymallen Negro</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Alfajor Rapsodia</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Alfajor aguila</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Caramelo Flynn Paff (x1)</span>
+                <span class='price'>$150</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Caramelos misky (x unidad)</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Chicle Bubaloo</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Don Satur Bizcocho Dulce</span>
+                <span class='price'>$1,200</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Don Satur Bizcochos Negritos</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Don Satur Bizcochos Salados</span>
+                <span class='price'>$1,200</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Gomitas (50g)</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Malvavisco Gongys 25g</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Mielcitas (2x150)</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Mini Pitusas Chocolate</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Mini Pitusas Frutilla</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Naranju</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Palitos 60g</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Papas Fritas Krachitos Corte Americano</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Papas Fritas Krachitos Tradicionales</span>
+                <span class='price'>$1,400</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Pochoclos Bolsa</span>
+                <span class='price'>$800</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Pochoclos Ensladera</span>
+                <span class='price'>$2,000</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Sapito</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item'>
+                <span class='name'>Suavecitas </span>
+                <span class='price'>$1,000</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Tembleke</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Terepin Pepas</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+            <div class='item out'>
+                <span class='name'>Turron Misky</span>
+                <span class='no-stock'>SIN STOCK</span>
+            </div>
+        </div>
+        <div class='category-card'>
+            <div class='category-title'>Varios</div>
+            <div class='item'>
+                <span class='name'>Hielo</span>
+                <span class='price'>$5,000</span>
+            </div>
+        </div>
+        <div class='footer'>Lista generada por KioscoManager</div>
+    </div>
+</body>
+</html>
