@@ -42,23 +42,12 @@
         <header>
             <h1>👦 Portal de Familias 👧</h1>
             <div class='subtitle'>Seleccioná el alumno en la lista para ver el detalle y abonar.</div>
-            <div class='update-tag'>Actualizado: 09/12/2026 12:35:45</div>
+            <div class='update-tag'>Actualizado: 09/12/2026 12:41:07</div>
         </header>
         <select id='clientSelect' class='select-box' onchange='selectClient()'>
-            <option value=''>-- Seleccioná el alumno --</option>
-            <option value='0'>Sofia Lopez</option>
+            <option value=''>-- No hay consumos pendientes --</option>
         </select>
         <div id='clientList'>
-            <div class='client-card' id='card-0'>
-                <div class='client-name'>Sofia Lopez</div>
-                <div class='client-total'>Deuda Total: $9500.00</div>
-                <div style='font-size: 0.9rem; font-weight: bold; margin-bottom: 10px; color:#475569;'>Detalle de consumos:</div>
-                <div class='ticket'>
-                    <div class='ticket-date'>📅 2026-12-09 - $9500.00</div>
-                    <div>1x Coca-Cola Retornable, 1x Helado Bombon, 1x Helado Bombon, 1x Helado Bombon, 1x Pancho</div>
-                </div>
-                <button data-nombre='Sofia Lopez' data-monto='9500.00' onclick='abrirPago(this)' class='btn-pago'>💳 Informar Pago</button>
-            </div>
         </div>
         <div class='footer' style='text-align:center; color:#94a3b8; font-size:0.85rem; margin-top:40px;'>KioscoManager - Colonia Montazzoli</div>
     </div>
