@@ -30,6 +30,7 @@
         .alias-box { background: #e0f2fe; padding: 15px; border-radius: 10px; text-align: center; margin-bottom: 20px; border: 1px dashed #0284c7; }
         .modal-content select, .modal-content input[type='text'] { width: 100%; padding: 12px; margin-top: 8px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; box-sizing: border-box; }
         .btn-enviar { background: var(--success); color: white; width: 100%; padding: 14px; border: none; border-radius: 8px; font-weight: bold; font-size: 1.1rem; cursor: pointer; margin-bottom: 10px; }
+        .btn-enviar:disabled { opacity: 0.65; cursor: not-allowed; }
         .btn-cancelar { background: transparent; color: #64748b; width: 100%; padding: 12px; border: none; cursor: pointer; font-weight: bold; font-size: 1rem; }
         .spinner { border: 4px solid rgba(0, 0, 0, 0.1); width: 40px; height: 40px; border-radius: 50%; border-left-color: var(--primary); animation: spin 1s linear infinite; margin: 0 auto 20px auto; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
@@ -41,7 +42,7 @@
         <header>
             <h1>👦 Portal de Familias 👧</h1>
             <div class='subtitle'>Seleccioná el alumno en la lista para ver el detalle y abonar.</div>
-            <div class='update-tag'>Actualizado: 09/12/2026 11:49:02</div>
+            <div class='update-tag'>Actualizado: 09/12/2026 11:54:07</div>
         </header>
         <select id='clientSelect' class='select-box' onchange='selectClient()'>
             <option value=''>-- Seleccioná el alumno --</option>
@@ -133,18 +134,35 @@
                 alert('Por favor, ingrese el Nombre y Apellido del titular de la cuenta desde la cual transfirió.');
                 return; 
             }
-           let token = 'AAFxpcgAZ8RoNIfPcfOeILUYg3btmSVBjnI';
-           let chatId = '9268766049';
+            let token = '9268766049:AAFxpcgAZ8RoNIfPcfOeILUYg3btmSVBjnI'.trim();
+            let chatId = '9268766049'.trim();
+            let btn = document.querySelector('.btn-enviar');
+            btn.disabled = true;
+            btn.innerText = 'Enviando aviso...';
             let nombre = document.getElementById('pagoNombre').innerText;
             let monto = document.getElementById('pagoMonto').innerText;
-            let texto = '💸 *AVISO DE PAGO KIOSCO*\n👦 Alumno: ' + nombre + '\n💰 Monto: $' + monto + '\n💳 Método: ' + metodo;
+            let texto = '💸 AVISO DE PAGO KIOSCO\n👦 Alumno: ' + nombre + '\n💰 Monto: $' + monto + '\n💳 Método: ' + metodo;
             if(metodo === 'Transferencia') { texto += '\n🏦 Cuenta: ' + cuenta; }
+            let params = new URLSearchParams();
+            params.append('chat_id', chatId);
+            params.append('text', texto);
             let url = 'https://api.telegram.org/bot' + token + '/sendMessage';
-            fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: chatId, text: texto, parse_mode: 'Markdown' }) })
-            .then(res => {
-                document.getElementById('modalPago').style.display = 'none';
-                document.getElementById('pantallaEspera').style.display = 'flex';
-            }).catch(err => alert('Error al enviar el aviso. Verifique su conexión e intente de nuevo.'));
+            fetch(url, { method: 'POST', body: params })
+            .then(res => res.json())
+            .then(data => {
+                btn.disabled = false;
+                btn.innerText = 'Avisar al Kiosco';
+                if (data.ok) {
+                    document.getElementById('modalPago').style.display = 'none';
+                    document.getElementById('pantallaEspera').style.display = 'flex';
+                } else {
+                    alert('Telegram rechazó el envío: ' + (data.description || 'Revisar Token/Chat ID'));
+                }
+            }).catch(err => {
+                btn.disabled = false;
+                btn.innerText = 'Avisar al Kiosco';
+                alert('Error de red al enviar el aviso: ' + err.message);
+            });
         }
     </script>
 </body>
