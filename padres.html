@@ -42,7 +42,7 @@
         <header>
             <h1>👦 Portal de Familias 👧</h1>
             <div class='subtitle'>Seleccioná el alumno en la lista para ver el detalle y abonar.</div>
-            <div class='update-tag'>Actualizado: 09/12/2026 12:41:07</div>
+            <div class='update-tag'>Actualizado: 09/12/2026 23:22:52</div>
         </header>
         <select id='clientSelect' class='select-box' onchange='selectClient()'>
             <option value=''>-- No hay consumos pendientes --</option>
@@ -178,20 +178,13 @@
                 alert('Por favor, ingrese el Nombre y Apellido del titular de la cuenta desde la cual transfirió.');
                 return; 
             }
-            let token = '9268766049:AAFxpcgAZ8RoNIfPcfOeILUYg3btmSVBjnI'.trim();
-            let chatId = '1095271837'.trim();
             let btn = document.querySelector('.btn-enviar');
             btn.disabled = true;
             btn.innerText = 'Enviando aviso...';
             let nombre = document.getElementById('pagoNombre').innerText;
             let monto = document.getElementById('pagoMonto').innerText;
-            let texto = '💸 AVISO DE PAGO KIOSCO\n👦 Alumno: ' + nombre + '\n💰 Monto: $' + monto + '\n💳 Método: ' + metodo;
-            if(metodo === 'Transferencia') { texto += '\n🏦 Cuenta: ' + cuenta; }
-            let params = new URLSearchParams();
-            params.append('chat_id', chatId);
-            params.append('text', texto);
-            let url = 'https://api.telegram.org/bot' + token + '/sendMessage';
-            fetch(url, { method: 'POST', body: params })
+            let payload = { alumno: nombre, monto: monto, metodo: metodo, cuenta: (metodo === 'Transferencia' ? cuenta : '') };
+            fetch('https://script.google.com/macros/s/AKfycbywb4P1ra1sYaUoScEE2xKeJEBgjLPfaw6cmj_Mdt5wyUBFI_2DJk1Nct4pvAcdcYi8RA/exec', { method: 'POST', body: JSON.stringify(payload) })
             .then(res => res.json())
             .then(data => {
                 btn.disabled = false;
@@ -204,7 +197,7 @@
                     document.getElementById('pantallaEspera').style.display = 'flex';
                     iniciarVerificacionPago(nombre, monto);
                 } else {
-                    alert('Telegram rechazó el envío: ' + (data.description || 'Revisar Token/Chat ID'));
+                    alert('No se pudo enviar el aviso. Probá de nuevo en un minuto.');
                 }
             }).catch(err => {
                 btn.disabled = false;
