@@ -6,33 +6,44 @@
     <meta http-equiv='Cache-Control' content='no-cache, no-store, must-revalidate'>
     <meta http-equiv='Pragma' content='no-cache'>
     <meta http-equiv='Expires' content='0'>
-    <title>Lista de Precios</title>
+    <title>Lista de Precios - Colonia Montazzoli</title>
     <style>
-        :root { --primary: #3b82f6; --bg: #f1f5f9; --card-bg: #ffffff; --text: #1e293b; --danger: #ef4444; --success: #22c55e; }
-        body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 20px; }
-        .container { max-width: 500px; margin: 0 auto; }
-        header { text-align: center; margin-bottom: 30px; }
-        h1 { font-size: 1.8rem; margin: 0; color: #0f172a; letter-spacing: -0.5px; }
-        .subtitle { color: #64748b; font-size: 0.9rem; margin-top: 5px; }
-        .nav-padres { display: block; text-align: center; margin-top: 15px; padding: 10px; background: #e0e7ff; color: #4338ca; text-decoration: none; border-radius: 8px; font-weight: bold; }
-        .category-card { background: var(--card-bg); border-radius: 12px; padding: 15px 20px; margin-bottom: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
-        .category-title { color: var(--primary); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
-        .item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+        :root { --bg: #faf9f6; --card-bg: #ffffff; --text: #1c1917; --muted: #78716c; --subtle: #57534e; --accent: #9a3412; --border: #e7e5e4; --line: #d6d3d1; --row-line: #f5f5f4; --danger: #b91c1c; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 24px 16px; }
+        .container { max-width: 520px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 22px; }
+        .eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+        h1 { font-size: 1.75rem; font-weight: 700; margin: 0; color: var(--text); letter-spacing: -0.3px; }
+        .subtitle { color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
+        .divider { height: 1px; background-color: var(--line); margin: 16px 0; border: 0; }
+        .nav-padres { display: block; text-align: center; padding: 11px 14px; background: #f5f5f4; color: #292524; text-decoration: none; border: 1px solid #a8a29e; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 22px; }
+        .nav-padres:hover { background: #e7e5e4; }
+        .category-card { background: var(--card-bg); border: 1px solid var(--border); padding: 16px 20px; margin-bottom: 18px; }
+        .category-title { color: var(--accent); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.1px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+        .item { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--row-line); gap: 12px; }
         .item:last-child { border-bottom: none; }
-        .name { font-weight: 600; font-size: 1rem; }
-        .price { font-weight: 700; color: var(--success); font-size: 1.1rem; }
-        .no-stock { background-color: #fee2e2; color: var(--danger); font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; font-weight: 700; text-transform: uppercase; }
-        .item.out .name { color: #94a3b8; text-decoration: line-through; }
-        .footer { text-align: center; margin-top: 40px; font-size: 0.8rem; color: #94a3b8; }
+        .name { font-weight: 500; font-size: 0.96rem; color: var(--text); }
+        .price { font-weight: 700; color: var(--text); font-size: 0.98rem; white-space: nowrap; }
+        .no-stock { color: var(--danger); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; white-space: nowrap; }
+        .item.out .name { color: #a8a29e; text-decoration: line-through; }
+        .item.locked { align-items: flex-start; }
+        .locked-info { display: flex; flex-direction: column; gap: 3px; }
+        .item.locked .name { color: var(--subtle); font-weight: 600; }
+        .weekend-note { font-size: 0.78rem; font-style: italic; color: var(--muted); }
+        .weekend-tag { color: var(--muted); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; white-space: nowrap; padding-top: 2px; }
+        .notice { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+        .footer { text-align: center; margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.78rem; color: #a8a29e; }
     </style>
 </head>
 <body>
     <div class='container'>
         <header>
-            <h1>Kiosco Colonia</h1>
-            <div class='subtitle'>Actualizado: 10/12/2026 23:58:42</div>
-            <a href='padres.html' class='nav-padres'>👨‍👩‍👧‍👦 Portal para Familias (Avisar Pago)</a>
+            <div class='eyebrow'>Colonia Montazzoli</div>
+            <h1>Lista de Precios</h1>
+            <div class='subtitle'>Actualizado 11/12/2026 00:05:56 &bull; Viernes</div>
         </header>
+        <hr class='divider'>
+        <a href='padres.html' class='nav-padres'>Portal de Familias &rarr; Consultar Saldo / Avisar Pago</a>
         <div class='category-card'>
             <div class='category-title'>Bebidas</div>
             <div class='item out'>
@@ -287,7 +298,8 @@
                 <span class='price'>$5,000</span>
             </div>
         </div>
-        <div class='footer'>Lista generada por KioscoManager</div>
+        <div class='notice'>Las bebidas alcohólicas muestran precio y disponibilidad los sábados y domingos.</div>
+        <div class='footer'>KioscoManager</div>
     </div>
 </body>
 </html>
