@@ -16,9 +16,7 @@
         .subtitle { color: #64748b; font-size: 0.95rem; margin-top: 5px; }
         .update-tag { color: #94a3b8; font-size: 0.8rem; margin-top: 6px; }
         .nav-back { display: block; text-align: center; margin-bottom: 15px; color: var(--primary); text-decoration: none; font-size: 0.9rem; font-weight: bold; }
-        .select-box { width: 100%; padding: 15px; font-size: 1.05rem; border: 2px solid #cbd5e1; border-radius: 10px; box-sizing: border-box; margin-bottom: 25px; outline: none; background-color: #ffffff; color: #0f172a; font-weight: 600; box-shadow: 0 2px 4px rgba(0,0,0,0.05); cursor: pointer; }
-        .select-box:focus { border-color: var(--primary); }
-        .client-card { background: var(--card-bg); border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); display: none; border-top: 5px solid var(--danger); }
+        .client-card { background: var(--card-bg); border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); border-top: 5px solid var(--danger); animation: slideUp 0.3s ease-out; }
         .client-name { font-size: 1.3rem; font-weight: 800; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 15px; text-transform: uppercase; }
         .client-total { font-size: 1.4rem; font-weight: bold; color: var(--danger); text-align: right; margin-bottom: 15px; }
         .ticket { background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 10px; font-size: 0.95rem; border-left: 4px solid var(--primary); }
@@ -41,14 +39,15 @@
         <a href='index.html' class='nav-back'>⬅ Volver a Precios</a>
         <header>
             <h1>👦 Portal de Familias 👧</h1>
-            <div class='subtitle'>Seleccioná el alumno en la lista para ver el detalle y abonar.</div>
-            <div class='update-tag'>Actualizado: 10/12/2026 21:52:05</div>
+            <div class='subtitle'>Ingresá tu código para ver el detalle y avisar pagos.</div>
+            <div class='update-tag'>Actualizado: 10/12/2026 22:15:58</div>
         </header>
-        <select id='clientSelect' class='select-box' onchange='selectClient()'>
-            <option value=''>-- No hay consumos pendientes --</option>
-        </select>
-        <div id='clientList'>
+        <div style='background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-bottom: 25px; text-align: center; border-top: 4px solid var(--primary);'>
+            <label style='font-weight: 600; color: #334155; margin-bottom: 10px; display: block;'>Ingresá tu código de familia (4 dígitos):</label>
+            <input type='number' id='pinInput' placeholder='Ej: 1234' style='width: 100%; padding: 12px; font-size: 1.4rem; text-align: center; border: 2px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; outline: none; margin-bottom: 15px; letter-spacing: 2px;'>
+            <button onclick='buscarClient()' style='background: var(--primary); color: white; width: 100%; padding: 14px; border: none; border-radius: 8px; font-weight: bold; font-size: 1.1rem; cursor: pointer; box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);'>🔍 Buscar Deuda</button>
         </div>
+        <div id='clientList'></div>
         <div class='footer' style='text-align:center; color:#94a3b8; font-size:0.85rem; margin-top:40px;'>KioscoManager - Colonia Montazzoli</div>
     </div>
     <div id='modalPago' class='modal'>
@@ -93,18 +92,49 @@
         </div>
     </div>
     <script>
+       const datosEncriptados = ["4e11595d170916424746531a1511585958514453170916147f465758156353445049141a1511425941525a140f130f07050318061913144450545f45414159451709166d4e115053565b57140f1314040501001b04011b0705111a16175e5958415c140c150a0706051d061a1511525341525a5a50110c1617024e167952425715745745505c45571913074e1567534450435f581563534654401a16064b1675504140534f521665565b58535c575344157f57425413020106505514486e4b"];
         let intervaloVerificacion = null;
         let alumnoActual = '';
         let montoActual = 0;
-        function selectClient() {
-            let val = document.getElementById('clientSelect').value;
-            let cards = document.getElementsByClassName('client-card');
-            for (let i = 0; i < cards.length; i++) {
-                cards[i].style.display = 'none';
+        let pinActual = '';
+        function buscarClient() {
+            let pin = document.getElementById('pinInput').value.trim();
+            if (!pin) { alert('Por favor, ingresá tu código de familia.'); return; }
+            pinActual = pin;
+            let encontrado = false;
+            let htmlRes = '';
+            for(let i = 0; i < datosEncriptados.length; i++) {
+                let hexStr = datosEncriptados[i];
+                let bytes = new Uint8Array(hexStr.length / 2);
+                for(let j = 0; j < hexStr.length; j += 2) {
+                    bytes[j/2] = parseInt(hexStr.substr(j, 2), 16) ^ pin.charCodeAt((j/2) % pin.length);
+                }
+                try {
+                    let descifradoStr = new TextDecoder('utf-8').decode(bytes);
+                    let data = JSON.parse(descifradoStr);
+                    if(data.ok === true) {
+                        encontrado = true;
+                        let nombreLimpio = data.nombre.replace(/'/g, '&#39;').replace(/"/g, '&quot;');
+                        htmlRes += "<div class='client-card' style='display:block;'>";
+                        htmlRes += "<div class='client-name'>" + nombreLimpio + "</div>";
+                        htmlRes += "<div class='client-total'>Deuda Total: $" + data.total.toFixed(2) + "</div>";
+                        htmlRes += "<div style='font-size: 0.9rem; font-weight: bold; margin-bottom: 10px; color:#475569;'>Detalle de consumos:</div>";
+                        for(let r = 0; r < data.registros.length; r++) {
+                            htmlRes += "<div class='ticket'><div class='ticket-date'>📅 " + data.registros[r].fecha + " - $" + data.registros[r].monto.toFixed(2) + "</div>";
+                            htmlRes += "<div>" + data.registros[r].detalle + "</div></div>";
+                        }
+                        htmlRes += "<button data-nombre='" + nombreLimpio + "' data-monto='" + data.total.toFixed(2) + "' onclick='abrirPago(this)' class='btn-pago'>💳 Informar Pago</button>";
+                        htmlRes += "</div>";
+                        break;
+                    }
+                } catch(e) {}
             }
-            if (val !== '') {
-                let target = document.getElementById('card-' + val);
-                if (target) { target.style.display = 'block'; }
+            if (encontrado) {
+                document.getElementById('clientList').innerHTML = htmlRes;
+            } else {
+                document.getElementById('clientList').innerHTML = '';
+                alert('Código incorrecto o el alumno no registra deudas en este momento.');
+                document.getElementById('pinInput').value = '';
             }
         }
         function abrirPago(btn) {
@@ -122,11 +152,7 @@
         }
         function cambiarMetodo() {
             let met = document.getElementById('metodoPago').value;
-            if(met === 'Transferencia') {
-                document.getElementById('cajaCuentaOrigen').style.display = 'block';
-            } else {
-                document.getElementById('cajaCuentaOrigen').style.display = 'none';
-            }
+            document.getElementById('cajaCuentaOrigen').style.display = (met === 'Transferencia') ? 'block' : 'none';
         }
         function iniciarVerificacionPago(nombre, montoInicial) {
             alumnoActual = nombre;
@@ -134,34 +160,40 @@
             if (intervaloVerificacion) { clearInterval(intervaloVerificacion); }
             intervaloVerificacion = setInterval(() => { verificarPagoEnWeb(false); }, 10000);
         }
-        function verificarManual() {
-            verificarPagoEnWeb(true);
-        }
+        function verificarManual() { verificarPagoEnWeb(true); }
         function verificarPagoEnWeb(esManual) {
             let statusTxt = document.getElementById('msgVerificacion');
             if (esManual && statusTxt) { statusTxt.innerText = 'Consultando actualización...'; }
             fetch('padres.html?t=' + new Date().getTime(), { cache: 'no-store' })
             .then(res => res.text())
             .then(htmlText => {
-                let parser = new DOMParser();
-                let doc = parser.parseFromString(htmlText, 'text/html');
-                let botones = doc.getElementsByClassName('btn-pago');
-                let sigueConDeuda = false;
-                let nuevoMonto = 0;
-                for (let i = 0; i < botones.length; i++) {
-                    let nom = botones[i].getAttribute('data-nombre');
-                    if (nom && nom.trim().toLowerCase() === alumnoActual.trim().toLowerCase()) {
-                        sigueConDeuda = true;
-                        nuevoMonto = parseFloat(botones[i].getAttribute('data-monto')) || 0;
-                        break;
+                let match = htmlText.match(/const datosEncriptados = (\[.*?\]);/);
+                if (match) {
+                    let nuevosDatos = JSON.parse(match[1]);
+                    let sigueConDeuda = false;
+                    let nuevoMonto = 0;
+                    for(let i = 0; i < nuevosDatos.length; i++) {
+                        let hexStr = nuevosDatos[i];
+                        let bytes = new Uint8Array(hexStr.length / 2);
+                        for(let j = 0; j < hexStr.length; j += 2) {
+                            bytes[j/2] = parseInt(hexStr.substr(j, 2), 16) ^ pinActual.charCodeAt((j/2) % pinActual.length);
+                        }
+                        try {
+                            let data = JSON.parse(new TextDecoder('utf-8').decode(bytes));
+                            if(data.ok === true && data.nombre === alumnoActual) {
+                                sigueConDeuda = true;
+                                nuevoMonto = data.total;
+                                break;
+                            }
+                        } catch(e) {}
                     }
-                }
-                if (!sigueConDeuda || nuevoMonto < montoActual) {
-                    if (intervaloVerificacion) { clearInterval(intervaloVerificacion); }
-                    document.getElementById('estadoEspera').style.display = 'none';
-                    document.getElementById('estadoConfirmado').style.display = 'block';
-                } else if (esManual && statusTxt) {
-                    statusTxt.innerText = 'Aún figura pendiente (si ya te confirmaron, aguardá ~40 seg a que GitHub actualice).';
+                    if (!sigueConDeuda || nuevoMonto < montoActual) {
+                        if (intervaloVerificacion) { clearInterval(intervaloVerificacion); }
+                        document.getElementById('estadoEspera').style.display = 'none';
+                        document.getElementById('estadoConfirmado').style.display = 'block';
+                    } else if (esManual && statusTxt) {
+                        statusTxt.innerText = 'Aún figura pendiente (aguardá ~40 seg a que GitHub actualice).';
+                    }
                 }
             }).catch(() => {
                 if (esManual && statusTxt) { statusTxt.innerText = 'No se pudo consultar. Revisá tu conexión.'; }
@@ -175,8 +207,7 @@
             let metodo = document.getElementById('metodoPago').value;
             let cuenta = document.getElementById('pagoCuenta').value;
             if (metodo === 'Transferencia' && cuenta.trim() === '') { 
-                alert('Por favor, ingrese el Nombre y Apellido del titular de la cuenta desde la cual transfirió.');
-                return; 
+                alert('Por favor, ingrese el Nombre y Apellido del titular de la cuenta desde la cual transfirió.'); return;
             }
             let btn = document.querySelector('.btn-enviar');
             btn.disabled = true;
