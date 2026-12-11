@@ -42,23 +42,12 @@
         <header>
             <h1>👦 Portal de Familias 👧</h1>
             <div class='subtitle'>Seleccioná el alumno en la lista para ver el detalle y abonar.</div>
-            <div class='update-tag'>Actualizado: 10/12/2026 21:37:16</div>
+            <div class='update-tag'>Actualizado: 10/12/2026 21:37:40</div>
         </header>
         <select id='clientSelect' class='select-box' onchange='selectClient()'>
-            <option value=''>-- Seleccioná el alumno --</option>
-            <option value='0'>Lucas Pagniello</option>
+            <option value=''>-- No hay consumos pendientes --</option>
         </select>
         <div id='clientList'>
-            <div class='client-card' id='card-0'>
-                <div class='client-name'>Lucas Pagniello</div>
-                <div class='client-total'>Deuda Total: $2000.00</div>
-                <div style='font-size: 0.9rem; font-weight: bold; margin-bottom: 10px; color:#475569;'>Detalle de consumos:</div>
-                <div class='ticket'>
-                    <div class='ticket-date'>📅 2026-12-10 - $2000.00</div>
-                    <div>1x Baggio Jugo Grande</div>
-                </div>
-                <button data-nombre='Lucas Pagniello' data-monto='2000.00' onclick='abrirPago(this)' class='btn-pago'>💳 Informar Pago</button>
-            </div>
         </div>
         <div class='footer' style='text-align:center; color:#94a3b8; font-size:0.85rem; margin-top:40px;'>KioscoManager - Colonia Montazzoli</div>
     </div>
